@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Integritas & Disiplin ASN (5 Fokus)</title>
+    <!-- Google Font: Poppins for modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Global Styles and Reset */
+        :root {
+            --color-dark: #1f2937;
+            --color-light: #f9fafb;
+            --color-text: #374151;
+            --font-main: 'Poppins', sans-serif;
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-light);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 16px; 
+            background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%); /* Header Gradient: Violet */
+            color: white;
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
+        }
+
+        header h1 {
+            font-size: clamp(1.8em, 4vw, 2.8em);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: clamp(0.9em, 2vw, 1.1em);
+            font-weight: 300;
+            opacity: 0.9;
+        }
+
+        /* Card Grid Layout (Responsive) */
+        .card-grid {
+            display: grid;
+            /* Use flexible columns, max 2 columns on large screens */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+            justify-content: center; /* Center the grid items */
+        }
+        
+        /* Card Spanning for Layout Variety (Card 1) */
+        .card-span-2 {
+            grid-column: span 1;
+        }
+        @media (min-width: 900px) {
+            /* At least tablet size, make the first card span two columns */
+            .card-span-2 {
+                grid-column: span 2;
+            }
+        }
+
+        /* Card Styling (Robust and Pixar Art Style) */
+        .card {
+            background-color: white;
+            border-radius: 24px; 
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15); 
+            color: var(--color-dark);
+            border: 1px solid #e5e7eb;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Header with Gradient Background */
+        .card-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 30px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            height: 100px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Icon Styling (Pixar Art Interpretation) */
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            padding: 10px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4), 0 3px 8px rgba(0, 0, 0, 0.4); 
+        }
+
+        .card-icon svg {
+            color: var(--color-dark);
+            width: 28px;
+            height: 28px;
+            stroke-width: 2.8; 
+        }
+
+        /* Card Content - New structure for informative module */
+        .card-content {
+            flex-grow: 1;
+            padding-top: 120px; /* Space for the header */
+        }
+
+        .concept-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 5px;
+            border-bottom: 2px solid;
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .explanation {
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            color: var(--color-dark);
+        }
+
+        .reference-box {
+            padding: 15px;
+            border-radius: 12px;
+            background-color: #f3f4f6;
+            border-left: 5px solid;
+            margin-top: 10px;
+        }
+
+        .reference-label {
+            font-weight: 600;
+            font-size: 0.85em;
+            color: #6b7280;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .regulation {
+            font-size: 0.8em;
+            font-style: italic;
+            font-weight: 500;
+            color: #4b5563;
+        }
+
+
+        /* Gradient Definitions for 5 Cards (New Set) */
+        
+        /* Card 1: Perilaku Sederhana - Gold/Yellow (Span 2) */
+        .card-1 { border-left-color: #f59e0b; }
+        .card-1 .card-header { background: linear-gradient(135deg, #d97706 0%, #fcd34d 100%); }
+        .card-1 .concept-title { border-bottom-color: #d97706; }
+        .card-1 .reference-box { border-left-color: #d97706; }
+
+        /* Card 2: Disiplin 15 Hari - Orange/Amber */
+        .card-2 { border-left-color: #f97316; }
+        .card-2 .card-header { background: linear-gradient(135deg, #ea580c 0%, #fb923c 100%); }
+        .card-2 .concept-title { border-bottom-color: #ea580c; }
+        .card-2 .reference-box { border-left-color: #ea580c; }
+
+        /* Card 3: Loyal - Red/Maroon */
+        .card-3 { border-left-color: #ef4444; }
+        .card-3 .card-header { background: linear-gradient(135deg, #b91c1c 0%, #f87171 100%); }
+        .card-3 .concept-title { border-bottom-color: #b91c1c; }
+        .card-3 .reference-box { border-left-color: #b91c1c; }
+
+        /* Card 4: Gratifikasi Lapor - Pink/Magenta */
+        .card-4 { border-left-color: #d946ef; }
+        .card-4 .card-header { background: linear-gradient(135deg, #c026d3 0%, #f0abfc 100%); }
+        .card-4 .concept-title { border-bottom-color: #c026d3; }
+        .card-4 .reference-box { border-left-color: #c026d3; }
+
+        /* Card 5: Benturan Kepentingan Finansial - Teal/Cyan */
+        .card-5 { border-left-color: #14b8a6; }
+        .card-5 .card-header { background: linear-gradient(135deg, #0d9488 0%, #5eead4 100%); }
+        .card-5 .concept-title { border-bottom-color: #0d9488; }
+        .card-5 .reference-box { border-left-color: #0d9488; }
+
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 0.85em;
+            color: #6b7280;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .card-span-2 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Modul Integritas & Disiplin ASN</h1>
+            <p>5 Fokus Kritis: Etika, Disiplin, dan Anti-Korupsi | BPS Provinsi Sumatera Utara</p>
+        </header>
+
+        <section class="card-grid">
+
+            <!-- Card 1: Perilaku Sederhana (Span 2 for emphasis) -->
+            <div class="card card-1 card-span-2">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="sun"></i>
+                    </div>
+                    <h2 class="card-title">Perilaku Sederhana: Menjaga Wibawa</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Tujuan Prinsip Hidup Sederhana</h3>
+                    <p class="explanation">Himbauan agar ASN mengedepankan prinsip **'hidup sederhana'** pada dasarnya merupakan bagian dari upaya instansi untuk menjaga **Wibawa dan integritas ASN**. Gaya hidup yang berlebihan dapat menimbulkan kecurigaan dan merusak citra ASN.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">Peraturan Kode Etik dan Pedoman Perilaku Sederhana (Bagian dari Integritas).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Disiplin ASN (Absensi 15 Hari) -->
+            <div class="card card-2">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <h2 class="card-title">Disiplin: Absensi 15 Hari Kumulatif</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Sanksi Tidak Masuk Kerja 15 Hari</h3>
+                    <p class="explanation">PNS yang tidak masuk kerja tanpa alasan sah secara kumulatif selama **15 hari kerja** kumulatif dalam 1 tahun dikenakan **Hukuman Disiplin Sedang**.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">PP No. 94 Tahun 2021 tentang Disiplin PNS (Pasal 11 Ayat (4) Huruf d).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: BerAKHLAK (Loyal) -->
+            <div class="card card-3">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="flag"></i>
+                    </div>
+                    <h2 class="card-title">BerAKHLAK: Nilai Loyal</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Mengutamakan Kepentingan Negara</h3>
+                    <p class="explanation">ASN yang **mengutamakan kepentingan negara di atas kepentingan pribadi dan kelompok** merupakan perwujudan dari nilai **Loyal**. Ini adalah salah satu panduan perilaku utama.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">Surat Edaran Menteri PANRB No. 20 Tahun 2021 tentang Core Values ASN.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Gratifikasi (Bingkisan Hari Raya) -->
+            <div class="card card-4">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="gift"></i>
+                    </div>
+                    <h2 class="card-title">Gratifikasi: Bingkisan Hari Raya</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Hadiah dari Rekanan Saat Hari Raya</h3>
+                    <p class="explanation">ASN menerima bingkisan senilai Rp 500.000 dari rekanan saat hari raya. Tindakan yang paling tepat adalah **Menerima dan segera melaporkan kepada UPG/KPK**, karena pemberian terkait hari raya dari rekanan wajib dilaporkan.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">Peraturan KPK No. 2 Tahun 2014 tentang Pedoman Pelaporan Gratifikasi (Gratifikasi terkait Hari Raya).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5: Benturan Kepentingan Finansial -->
+            <div class="card card-5">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i data-lucide="banknote"></i>
+                    </div>
+                    <h2 class="card-title">Benturan Kepentingan: Utang Bank</h2>
+                </div>
+                <div class="card-content">
+                    <h3 class="concept-title">Keputusan Terkait Kreditur Pribadi</h3>
+                    <p class="explanation">Seorang pejabat terlibat dalam pengambilan keputusan yang terkait dengan pinjaman bank, di mana ia memiliki utang pribadi yang besar pada bank tersebut. Ini termasuk Benturan Kepentingan karena **Adanya kepentingan finansial pribadi** yang dapat memengaruhi objektivitas keputusan.</p>
+                    <div class="reference-box">
+                        <p class="reference-label"><i data-lucide="book-open" style="width:16px; height:16px;"></i>Regulasi & Referensi</p>
+                        <p class="regulation">Peraturan terkait Benturan Kepentingan (Konflik Kepentingan Finansial).</p>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+        <footer>
+            Pahami Regulasi, Tingkatkan Kompetensi. © 2025 Tim Pengembangan Kompetensi dan Hukum BPS Provinsi Sumatera Utara
+        </footer>
+    </div>
+
+    <!-- Script to initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
